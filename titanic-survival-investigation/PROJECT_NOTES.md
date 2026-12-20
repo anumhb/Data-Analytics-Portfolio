@@ -556,6 +556,7 @@ A tiny $p$-value only tells you a gap is *real*, not how *big* it is. **Effect s
 
 ---
 
+
 ### 4. Useful Tips & Common Error Guards (Notebook + Streamlit)
 | Common Error / Issue | Why It Happens | Safe Fix / Best Practice |
 | :--- | :--- | :--- |
@@ -566,3 +567,32 @@ A tiny $p$-value only tells you a gap is *real*, not how *big* it is. **Effect s
 | **`FileNotFoundError` on Deployment** | Hardcoded Windows paths (like `B:\...\data\titanic_cleaned.csv`) don't exist on Streamlit Community Cloud (Linux). | Always use relative paths via `os.path.join("data", "titanic_cleaned.csv")` with a fallback list inside `load_data()`. |
 | **Dark-Mode Chart Text Disappearing** | Plotly defaults can turn tick labels or titles faint on dark backgrounds. | Pass every Plotly figure through `style_plotly_dark(fig, x_title, y_title)` from `theme_utils.py`. |
 | **Before Pushing to GitHub (`README.md` later)** | Live Streamlit Cloud needs exact package versions and relative file paths to deploy smoothly. | Confirm `requirements.txt` includes `streamlit`, `pandas`, `numpy`, `plotly`, `scipy`, `statsmodels`, `scikit-learn`. Add the live Streamlit URL to `README.md` right after deployment. |
+
+---
+
+## Phase 6: Deployment Phase — Streamlit Community Cloud & Git Sync
+
+### 1. What We Built & Why
+- **Live Cloud Deployment (`titanic-survival-investigation`):** Deployed the 4-tab Streamlit dashboard (`app.py`) from the `titanic-survival-investigation/` subfolder inside the master `Data-Analytics-Portfolio` GitHub repository to Streamlit Community Cloud.
+- **Naming Convention Locked:** Matched the live app URL slug to the exact GitHub project folder name in all lowercase with hyphens (`titanic-survival-investigation`).
+- **Production Fixes Resolved:** Fixed three real-world cloud deployment issues—missing `scikit-learn` dependency, subfolder file-path resolution (`FileNotFoundError`), and a rejected `git push` due to remote commits on GitHub.
+
+---
+
+### 2. Deployment & Git Troubleshooting Walkthrough Table
+| Step / Issue Fixed | Command or Code Used | Plain-English Explanation |
+| :--- | :--- | :--- |
+| **`ModuleNotFoundError: sklearn`** | Added `scikit-learn` to `requirements.txt` | Streamlit Cloud only installs libraries listed in `requirements.txt` (even if they already exist in your local `venv`). |
+| **`FileNotFoundError` (`titanic_cleaned.csv`)** | `base_dir = os.path.dirname(os.path.abspath(__file__))` | Because `app.py` sits inside a subfolder, Streamlit Cloud runs from the repo root. Using `__file__` forces Python to look right next to `app.py` on both Windows and Linux. |
+| **Stale App Cache on Cloud** | **Manage app → `⋮` → Reboot app** | Forces Streamlit Community Cloud to reload the latest pushed `app.py` and re-run cleanly after a GitHub update. |
+| **`git push` Rejected (`fetch first`)** | `git pull --rebase origin main` then `git push origin main` | Downloads newer remote commits from GitHub (e.g., edits made in the browser), neatly places local commits on top, and pushes cleanly without overwriting work. |
+
+---
+
+### 3. Phase 6 Interview Q&A Takeaways
+- **Q1: Why did your Streamlit app find `titanic_cleaned.csv` locally on Windows but fail with `FileNotFoundError` on Streamlit Cloud?**
+  - **Answer:** *"On my laptop, I ran Streamlit from inside the project folder, so a relative path like `data/titanic_cleaned.csv` worked. On Streamlit Cloud, the app ran from the root of my master portfolio repo. Anchoring the path with `os.path.dirname(os.path.abspath(__file__))` guarantees the app always finds its CSV regardless of where the server starts."*
+- **Q2: What do you do if `git push` fails with `rejected (fetch first)`?**
+  - **Answer:** *"It means GitHub has a newer commit that my local machine doesn't have yet. I run `git pull --rebase origin main` to sync the remote changes and replay my local commit cleanly on top, then run `git push origin main`."*
+
+  
