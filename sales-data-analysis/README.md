@@ -1,5 +1,7 @@
 # ⚡ 2019 Electronics Store Sales Analytics Portfolio
 
+🔗 **Live Dashboard:** [sales-data-analysis-2019.streamlit.app](https://sales-data-analysis-2019.streamlit.app/)
+
 An interactive Streamlit sales analytics dashboard built to explore 2019 electronics store orders, uncover key business trends, answer core analytical questions, and provide actionable insights.
 
 ## 🚀 Tech Stack
