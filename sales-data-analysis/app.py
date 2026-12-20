@@ -221,7 +221,7 @@ with tab_biv:
         city_orders = filtered_df.groupby(["City", "Order ID"])["Sales"].sum().reset_index()
         city_avg_sales = city_orders.groupby("City")["Sales"].mean().sort_values().reset_index()
         fig = px.bar(city_avg_sales, x="Sales", y="City", orientation="h", color_discrete_sequence=[ACCENT_COLOR])
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="biv_city_avg_sales")
         st.caption("Finding: Average order sales remain remarkably consistent across all cities, hovering around $180-$190 regardless of total geographic volume.")
 
         st.markdown("#### 3. How do total sales change by month, and by hour of the day?")
@@ -258,7 +258,7 @@ with tab_biv:
         city_order_rev = filtered_df.groupby(["City", "Order ID"])["Sales"].sum().reset_index()
         city_avg_order_rev = city_order_rev.groupby("City")["Sales"].mean().sort_values(ascending=False).reset_index()
         fig = px.bar(city_avg_order_rev, x="Sales", y="City", orientation="h", color_discrete_sequence=[ACCENT_COLOR])
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="biv_city_avg_order_rev")
         st.caption("Finding: Major economic hubs exhibit slightly higher average revenue per transaction due to multi-item bundling.")
 
 
