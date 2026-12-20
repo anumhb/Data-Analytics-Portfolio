@@ -6,7 +6,7 @@
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
 
-An end-to-end data analytics investigation of **891 Titanic passenger records**, combining rigorous data cleaning with automated QA checks, **15 structured EDA questions (`Q1–Q15`)**, **6 formal hypothesis tests (`H1–H6` at α = 0.05)**, a **7-page PDF report**, and a **4-tab interactive Streamlit dashboard**.
+An end-to-end data analytics investigation of **891 Titanic passenger records**, combining rigorous data cleaning with automated QA checks, **15 structured EDA questions (`Q1–Q15`)**, **6 formal hypothesis tests (`H1–H6` at α = 0.05)**, a **5-page PDF report**, and a **4-tab interactive Streamlit dashboard**.
 
 ---
 
@@ -91,5 +91,5 @@ titanic-survival-investigation/
 ├── theme_utils.py                                              # Reusable CSS & Plotly dark-theme helpers
 ├── requirements.txt                                            # Exact Python dependencies for reproducibility
 ├── PROJECT_NOTES.md                                            # Cell-by-cell walkthrough, error guards & interview Q&A
-├── Titanic Survival & Socio-Behavioral Investigation Report.pdf # Formal 7-page EDA & hypothesis report
+├── Titanic Survival & Socio-Behavioral Investigation Report.pdf # Formal 5-page EDA & hypothesis report
 └── README.md
