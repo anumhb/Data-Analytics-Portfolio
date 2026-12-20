@@ -26,16 +26,11 @@ apply_dark_theme()
 # ------------------------------------------------------------------------------
 @st.cache_data
 def load_data():
-    candidates = [
-        os.path.join("data", "titanic_cleaned.csv"),
-        os.path.join("..", "data", "titanic_cleaned.csv"),
-        "titanic_cleaned.csv",
-    ]
-    for path in candidates:
-        if os.path.exists(path):
-            df = pd.read_csv(path)
-            return df
-    st.error("Could not find `titanic_cleaned.csv`. Make sure Cell 18 exported it to `data/titanic_cleaned.csv`.")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(base_dir, "data", "titanic_cleaned.csv")
+    if os.path.exists(csv_path):
+        return pd.read_csv(csv_path)
+    st.error(f"Could not find `titanic_cleaned.csv` at `{csv_path}`.")
     st.stop()
 
 
