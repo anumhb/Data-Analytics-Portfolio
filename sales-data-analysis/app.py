@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -17,8 +18,9 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 # 2. Cached Data Loading & Cleaning
 @st.cache_data
 def load_and_clean_data():
+    csv_path = os.path.join(os.path.dirname(__file__), "SalesData.csv")
     try:
-        raw = pd.read_csv("SalesData.csv")
+        raw = pd.read_csv(csv_path)
     except FileNotFoundError:
         return None, None
 
@@ -57,7 +59,7 @@ def load_and_clean_data():
 df, report = load_and_clean_data()
 
 if df is None:
-    st.error("🚨 `Sales Data.csv` not found! Make sure it is in the same folder as `app.py`.")
+    st.error("🚨 `SalesData.csv` not found! Make sure it is in the same folder as `app.py`.")
     st.stop()
 
 # 3. Sidebar Filters
